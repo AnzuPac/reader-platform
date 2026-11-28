@@ -201,7 +201,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
             {heroItems.map((w, i) => (
               <Link key={w.id} href={`/${l}/work/${w.slug}`} className={`tl-home-feature-cover tl-home-feature-cover-${i}`} aria-label={`${w.title} — ${w.author_name}`} title={`${w.title} — ${w.author_name}`}>
                 <div className={`cover ${tone(w)}`}>
-            {w.cover_path ? <img className="book-cover-image" src={w.cover_path} alt="" loading="lazy" decoding="async" /> : null}
+            {w.cover_path ? <img className="book-cover-image" src={w.cover_path} alt="" loading="lazy" decoding="async" /> : <span className="tlp-book-cover-fallback" aria-hidden="true">{(w.title || '?').trim().slice(0,1).toUpperCase()}</span>}
           </div>
               </Link>
             ))}
