@@ -47,7 +47,7 @@ const TXT: Record<Lang, {
   sr: {
     books: 'Knjige', selfpub: 'Samizdat', fanfics: 'Fanfikcija', manga: 'Grafička literatura',
     titles: { books: 'Knjige', selfpub: 'Samizdat', fanfics: 'Fanfikcija', comics: 'Grafička literatura', top: 'Top' },
-    eyebrows: { books: 'TEROLIBRARY · PUBLISHERS', selfpub: 'TEROLIBRARY · SELF-PUBLISHED', fanfics: 'TEROLIBRARY · FANFICTION', comics: 'TEROLIBRARY · GRAPHIC LITERATURE', top: 'TEROLIBRARY · TOP' },
+    eyebrows: { books: 'TEROLIBRARY · CATALOG', selfpub: 'TEROLIBRARY · SELF-PUBLISHED', fanfics: 'TEROLIBRARY · FANFICTION', comics: 'TEROLIBRARY · GRAPHIC LITERATURE', top: 'TEROLIBRARY · TOP' },
     descs: { books: 'Knjige izdavača i samizdat.', selfpub: 'Dela koja autori objavljuju sami.', fanfics: 'Fandomi, AU, likovi i priče zajednice.', comics: 'Manga, manhva, vebtuni i stripovi.', top: 'Najčitanije po periodu.' },
     filters: 'Filteri', all: 'Sve', popular: 'Popularno', fresh: 'Novo', completed: 'Završeno', rated: 'Visok rejting',
     sort: 'Sortiranje', sortRecommend: 'Preporučeno', sortPopular: 'Popularno', sortNew: 'Najnovije', sortRating: 'Po rejtingu',
@@ -62,7 +62,7 @@ const TXT: Record<Lang, {
   ru: {
     books: 'Книги', selfpub: 'Самиздат', fanfics: 'Фанфики', manga: 'Графическая литература',
     titles: { books: 'Книги', selfpub: 'Самиздат', fanfics: 'Фанфики', comics: 'Графическая литература', top: 'Топ' },
-    eyebrows: { books: 'TEROLIBRARY · PUBLISHERS', selfpub: 'TEROLIBRARY · SELF-PUBLISHED', fanfics: 'TEROLIBRARY · FANFICTION', comics: 'TEROLIBRARY · GRAPHIC LITERATURE', top: 'TEROLIBRARY · TOP' },
+    eyebrows: { books: 'TEROLIBRARY · CATALOG', selfpub: 'TEROLIBRARY · SELF-PUBLISHED', fanfics: 'TEROLIBRARY · FANFICTION', comics: 'TEROLIBRARY · GRAPHIC LITERATURE', top: 'TEROLIBRARY · TOP' },
     descs: { books: 'Книги издательств и самиздат.', selfpub: 'Произведения, которые авторы публикуют сами.', fanfics: 'Фандомы, AU, персонажи и истории сообщества.', comics: 'Манга, манхва, вебтуны и комиксы.', top: 'Самое читаемое по периоду.' },
     filters: 'Фильтры', all: 'Все', popular: 'Популярное', fresh: 'Новинки', completed: 'Завершённые', rated: 'Высокий рейтинг',
     sort: 'Сортировка', sortRecommend: 'Рекомендованные', sortPopular: 'Популярные', sortNew: 'Сначала новые', sortRating: 'По рейтингу',
@@ -77,7 +77,7 @@ const TXT: Record<Lang, {
   en: {
     books: 'Books', selfpub: 'Self-published', fanfics: 'Fan fiction', manga: 'Graphic literature',
     titles: { books: 'Books', selfpub: 'Self-published', fanfics: 'Fan fiction', comics: 'Graphic literature', top: 'Top' },
-    eyebrows: { books: 'TEROLIBRARY · PUBLISHERS', selfpub: 'TEROLIBRARY · SELF-PUBLISHED', fanfics: 'TEROLIBRARY · FANFICTION', comics: 'TEROLIBRARY · GRAPHIC LITERATURE', top: 'TEROLIBRARY · TOP' },
+    eyebrows: { books: 'TEROLIBRARY · CATALOG', selfpub: 'TEROLIBRARY · SELF-PUBLISHED', fanfics: 'TEROLIBRARY · FANFICTION', comics: 'TEROLIBRARY · GRAPHIC LITERATURE', top: 'TEROLIBRARY · TOP' },
     descs: { books: 'Publisher books and self-published works.', selfpub: 'Works authors publish themselves.', fanfics: 'Fandoms, AUs, characters and community stories.', comics: 'Manga, manhwa, webtoons and comics.', top: 'Most read by period.' },
     filters: 'Filters', all: 'All', popular: 'Popular', fresh: 'New', completed: 'Completed', rated: 'Top rated',
     sort: 'Sort', sortRecommend: 'Recommended', sortPopular: 'Popular', sortNew: 'Newest', sortRating: 'By rating',

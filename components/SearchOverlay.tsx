@@ -54,6 +54,11 @@ export default function SearchOverlay({ lang }: { lang: Lang }) {
   const [items, setItems] = useState<SearchItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [searched, setSearched] = useState(false);
+
+  useEffect(() => {
+    document.body.classList.toggle('tlp-search-open', open);
+    return () => document.body.classList.remove('tlp-search-open');
+  }, [open]);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {

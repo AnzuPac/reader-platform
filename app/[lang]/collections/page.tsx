@@ -34,7 +34,7 @@ function Cards({ items, lang, t }: {
             ) : null}
           </div>
           {c.description ? <p className="line-clamp-2 text-xs muted">{c.description}</p> : null}
-          <div className="mt-2 text-xs muted">{Number(c.items_count || 0)} {t.items}</div>
+          <div className="mt-2 text-xs muted">{Number(c.items_count || 0) > 0 ? `${Number(c.items_count)} ${t.items}` : (lang === 'ru' ? 'Пока нет произведений' : lang === 'en' ? 'No works yet' : 'Još nema dela')}</div>
         </Link>
       ))}
     </div>

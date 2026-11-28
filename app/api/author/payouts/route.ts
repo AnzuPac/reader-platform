@@ -11,6 +11,9 @@ export const dynamic = 'force-dynamic';
 export async function POST(req: Request) {
   const s = await readSession();
   if (!s) return NextResponse.json({ error: 'auth_required' }, { status: 401 });
+  if (s.role !== 'author' && s.role !== 'admin') {
+    return NextResponse.json({ error: 'forbidden' }, { status: 403 });
+  }
 
   const rl = await rateLimit(`author-payout:${s.uid}`, 5, 60_000);
   if (!rl.ok) {

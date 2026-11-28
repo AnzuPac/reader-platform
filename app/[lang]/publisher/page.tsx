@@ -80,7 +80,8 @@ export default async function PublisherPage({
       <main className="tl-screen tl-screen--publisher mx-auto max-w-3xl px-5 py-16">
         <div className="card p-8">
           <h1 className="mb-2 text-2xl font-bold">Kabinet izdavača</h1>
-          <p className="muted">Još nema izdavaštva u sistemu.</p>
+          <p className="muted">{lang === 'ru' ? 'Издательств в системе пока нет.' : lang === 'en' ? 'No publishers in the system yet.' : 'Još nema izdavaštva u sistemu.'}</p>
+          <a className="btn btn-primary mt-4 inline-flex" href={`/${lang}/help`}>{lang === 'ru' ? 'Связаться с администратором' : lang === 'en' ? 'Contact administrator' : 'Kontaktiraj administratora'}</a>
         </div>
       </main>
     );

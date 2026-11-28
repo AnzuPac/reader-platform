@@ -20,6 +20,7 @@ async function whoCan(req: Request) {
 export async function GET(req: Request) {
   const r = await whoCan(req);
   if ('error' in r) return r.error;
+  if (!canManageStaff(r.role)) return NextResponse.json({ error: 'forbidden' }, { status: 403 });
   const items = await listMembers(r.scope.publisherId);
   return NextResponse.json({ items, my_role: r.role });
 }
