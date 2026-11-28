@@ -1,8 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { Lang } from '@/lib/i18n';
 
 type ThemeMode = 'system' | 'light' | 'dark';
@@ -17,10 +17,13 @@ const TEXT: Record<Lang, { menu: string; language: string; theme: string; system
 export default function MobileHeaderMenu({ lang }: { lang: Lang }) {
   const t = TEXT[lang];
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [theme, setTheme] = useState<ThemeMode>('system');
   const pathname = usePathname() || `/${lang}`;
   const search = useSearchParams();
   const query = search?.toString();
+
+  useEffect(() => { setMounted(true); }, []);
 
   useEffect(() => {
     try {
@@ -79,7 +82,7 @@ export default function MobileHeaderMenu({ lang }: { lang: Lang }) {
         </svg>
       </button>
 
-      {open ? (
+      {mounted && open ? createPortal((
         <div
           className="tlp-mobile-sheet"
           role="dialog"
@@ -95,22 +98,20 @@ export default function MobileHeaderMenu({ lang }: { lang: Lang }) {
 
             <div className="tlp-mobile-sheet__label">{t.language}</div>
             <div className="chips">
-              <Link
+              <a
                 href={`${routeFor(systemLang())}${query ? `?${query}` : ''}`}
                 className="chip"
-                onClick={() => setOpen(false)}
               >
                 {t.autoLang}
-              </Link>
+              </a>
               {(['sr', 'ru', 'en'] as Lang[]).map((code) => (
-                <Link
+                <a
                   key={code}
                   href={`${routeFor(code)}${query ? `?${query}` : ''}`}
                   className={`chip ${code === lang ? 'selected' : ''}`}
-                  onClick={() => setOpen(false)}
                 >
                   {code.toUpperCase()}
-                </Link>
+                </a>
               ))}
             </div>
 
@@ -133,7 +134,7 @@ export default function MobileHeaderMenu({ lang }: { lang: Lang }) {
             </button>
           </div>
         </div>
-      ) : null}
+      ), (document.querySelector('.tlp') || document.body)) : null}
     </>
   );
 }

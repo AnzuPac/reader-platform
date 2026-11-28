@@ -132,7 +132,7 @@ export default function SearchOverlay({ lang }: { lang: Lang }) {
     if (!next) return;
     remember(next);
     setOpen(false);
-    router.push(`/${lang}/catalog?q=${encodeURIComponent(next)}`);
+    router.push(`/${lang}/search?q=${encodeURIComponent(next)}`);
   }
 
   function openWork(item: SearchItem) {

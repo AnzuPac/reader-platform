@@ -60,7 +60,7 @@ export default function BottomNavPill({ lang, userId }: { lang: Lang; userId: nu
   }
 
   return (
-    <nav className={`tlp-bottom-nav${hidden ? ' is-hidden' : ''}`} style={{ height: '56px', maxHeight: '56px', minHeight: '0px', boxSizing: 'border-box', paddingBottom: 'calc(4px + env(safe-area-inset-bottom))' }} aria-label={lang === 'ru' ? 'Основная навигация' : lang === 'en' ? 'Main navigation' : 'Glavna navigacija'}>
+    <nav className={`tlp-bottom-nav${hidden ? ' is-hidden' : ''}`} style={{ height: '68px', maxHeight: '68px', minHeight: '0px', boxSizing: 'border-box', paddingBottom: 'calc(6px + env(safe-area-inset-bottom))' }} aria-label={lang === 'ru' ? 'Основная навигация' : lang === 'en' ? 'Main navigation' : 'Glavna navigacija'}>
       {items.map((item) => {
         const active = isActive(item.key);
         return (
