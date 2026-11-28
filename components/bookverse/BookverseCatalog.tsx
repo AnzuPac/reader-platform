@@ -53,7 +53,7 @@ const TXT: Record<Lang, {
     sort: 'Sortiranje', sortRecommend: 'Preporučeno', sortPopular: 'Popularno', sortNew: 'Najnovije', sortRating: 'Po rejtingu',
     apply: 'Prikaži rezultate', reset: 'Resetuj', genre: 'Žanrovi', tags: 'Tagovi', fandom: 'Fandom', source: 'Izvor', ai: 'AI sadržaj',
     anyAi: 'Bilo koji', noAi: 'Autor tvrdi: bez AI', assisted: 'AI delimično', generated: 'AI generisano',
-    noAiShort: 'Bez AI', aiYes: 'Sa AI', aiUnknown: 'AI: nije navedeno',
+    noAiShort: 'BEZ AI', aiYes: 'Sa AI', aiUnknown: 'AI?',
     sourcePublisher: 'Izdavač', sourceSelf: 'Samizdat', sourceClassic: 'Klasici',
     count: (n) => `Pronađeno ${n} dela`, prev: 'Nazad', next: 'Napred', empty: 'Ništa nije pronađeno po ovim filterima.',
     activeFilters: 'Aktivni filteri', remove: 'Ukloni', tagPlaceholder: 'tag-slug', fandomPlaceholder: 'Naziv fandoma',
@@ -68,7 +68,7 @@ const TXT: Record<Lang, {
     sort: 'Сортировка', sortRecommend: 'Рекомендованные', sortPopular: 'Популярные', sortNew: 'Сначала новые', sortRating: 'По рейтингу',
     apply: 'Показать результаты', reset: 'Сбросить', genre: 'Жанры', tags: 'Теги', fandom: 'Фандом', source: 'Источник', ai: 'AI-контент',
     anyAi: 'Любой', noAi: 'Автор заявляет: без ИИ', assisted: 'ИИ использовался частично', generated: 'ИИ-генерация',
-    noAiShort: 'Без ИИ', aiYes: 'С ИИ', aiUnknown: 'ИИ: не заявлено',
+    noAiShort: 'БЕЗ ИИ', aiYes: 'С ИИ', aiUnknown: 'ИИ: не заявлено',
     sourcePublisher: 'Издательство', sourceSelf: 'Самиздат', sourceClassic: 'Классика',
     count: (n) => `Найдено ${n} произведений`, prev: 'Назад', next: 'Вперёд', empty: 'По этим фильтрам ничего не найдено.',
     activeFilters: 'Активные фильтры', remove: 'Убрать', tagPlaceholder: 'tag-slug', fandomPlaceholder: 'Название фандома',
@@ -83,7 +83,7 @@ const TXT: Record<Lang, {
     sort: 'Sort', sortRecommend: 'Recommended', sortPopular: 'Popular', sortNew: 'Newest', sortRating: 'By rating',
     apply: 'Show results', reset: 'Reset', genre: 'Genres', tags: 'Tags', fandom: 'Fandom', source: 'Source', ai: 'AI content',
     anyAi: 'Any', noAi: 'Author declares: no AI', assisted: 'AI partially used', generated: 'AI generated',
-    noAiShort: 'No AI', aiYes: 'With AI', aiUnknown: 'AI: not declared',
+    noAiShort: 'No AI', aiYes: 'With AI', aiUnknown: 'AI?',
     sourcePublisher: 'Publisher', sourceSelf: 'Self-published', sourceClassic: 'Classics',
     count: (n) => `Found ${n} works`, prev: 'Prev', next: 'Next', empty: 'Nothing matches these filters.',
     activeFilters: 'Active filters', remove: 'Remove', tagPlaceholder: 'tag-slug', fandomPlaceholder: 'Fandom name',
@@ -96,7 +96,7 @@ const TXT: Record<Lang, {
 function Card({ w, lang, t }: { w: CatalogWork; lang: Lang; t: (typeof TXT)[Lang] }) {
   const tone = w.tone || (w.category === 'manga' ? 'orange' : w.category === 'fanfic' ? 'purple' : 'blue');
   const categoryLabel = w.category === 'fanfic' ? t.fanfics : w.category === 'manga' ? t.manga : t.books;
-  const aiLabel = w.aiUsage === 'no_ai' ? t.noAiShort : !w.aiUsage || w.aiUsage === 'not_declared' ? t.aiUnknown : t.aiYes;
+  const aiLabel = w.aiUsage === 'no_ai' ? 'BEZ AI' : !w.aiUsage || w.aiUsage === 'not_declared' ? 'AI?' : 'AI';
   return <BookCoverCard
     href={`/${lang}/work/${w.slug}`} title={w.title} author={w.author}
     description={w.description} cover={w.cover} tone={tone} categoryLabel={categoryLabel}
@@ -431,7 +431,7 @@ export default function BookverseCatalog({
             <h1>{t.titles[initialSection]}</h1>
             <p className="muted">{t.descs[initialSection]}</p>
           </div>
-          <button className="btn tlp-filter-button" onClick={() => setFiltersOpen(true)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4M15 10v4M11 16v4"/></svg><span>{t.filters}{active.length ? ` ${active.length}` : ''}</span></button>
+          <button className="btn tlp-filter-button" onClick={() => setFiltersOpen(true)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4M15 10v4M11 16v4"/></svg><span>{t.filters}{active.length ? ` ${active.length}` : ''}</span></button>
         </div>
 
         <div className="chips" style={{ marginBottom: 10 }}>

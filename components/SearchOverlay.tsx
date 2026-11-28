@@ -149,7 +149,7 @@ export default function SearchOverlay({ lang }: { lang: Lang }) {
   return (
     <>
       <Link href={`/${lang}/search`} className="tlp-tool-button" aria-label={c.search} title={`${c.search} (Ctrl/⌘ K)`} aria-keyshortcuts="Control+K Meta+K">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg>
       </Link>
       {open ? (
         <div className="tl-search-overlay" role="dialog" aria-modal="true" aria-label={c.search} onMouseDown={(event) => { if (event.target === event.currentTarget) setOpen(false); }}>
@@ -168,7 +168,7 @@ export default function SearchOverlay({ lang }: { lang: Lang }) {
               <button type="button" className="btn" onClick={() => setOpen(false)} aria-label={c.close}>✕</button>
             </div>
             <Link href={`/${lang}/catalog`} className="btn soft tl-search-catalog" onClick={() => setOpen(false)}>
-              <span className="tl-search-catalog__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M8 3v4M16 10v4M11 17v4"/></svg></span><span>{c.configure}</span><span aria-hidden="true">›</span>
+              <span className="tl-search-catalog__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5h16M4 12h16M4 19h16"/><path d="M8 3v4M16 10v4M11 17v4"/></svg></span><span>{c.configure}</span><span aria-hidden="true">›</span>
             </Link>
             {query.trim().length < 2 ? (
               <div className="tl-search-start">
@@ -190,7 +190,7 @@ export default function SearchOverlay({ lang }: { lang: Lang }) {
                 {items.map((item) => (
                   <button key={item.slug} type="button" className="tl-search-result" onClick={() => openWork(item)}>
                     <span className={`tl-search-result-cover tl-search-result-cover--${item.type}`}>
-                      {item.cover ? <img src={item.cover} alt="" loading="lazy" /> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h12.5A2.5 2.5 0 0 1 20 6.5V20H7.5A2.5 2.5 0 0 1 5 17.5Z"/><path d="M3 7v12a2 2 0 0 0 2 2h2V5H5a2 2 0 0 0-2 2Z"/></svg>}
+                      {item.cover ? <img src={item.cover} alt="" loading="lazy" /> : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 4h12.5A2.5 2.5 0 0 1 20 6.5V20H7.5A2.5 2.5 0 0 1 5 17.5Z"/><path d="M3 7v12a2 2 0 0 0 2 2h2V5H5a2 2 0 0 0-2 2Z"/></svg>}
                     </span>
                     <span className="tl-search-result-copy">
                       <strong>{item.title}</strong><small>{item.author}</small>

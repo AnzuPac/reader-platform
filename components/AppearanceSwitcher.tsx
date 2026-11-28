@@ -57,7 +57,7 @@ export default function AppearanceSwitcher({ lang }: { lang: Lang }) {
       aria-label={`${LABELS[lang][mode]}. ${lang === 'ru' ? 'Изменить тему.' : lang === 'en' ? 'Change theme.' : 'Promeni temu.'}`}
       title={LABELS[lang][mode]}
     >
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
         <path d="M12 3a9 9 0 1 0 9 9c0-.4-.03-.8-.08-1.2A7 7 0 0 1 13.2 3.08C12.8 3.03 12.4 3 12 3Z" />
         <path d="M16.5 3.8v4.4M14.3 6h4.4" />
       </svg>

@@ -29,8 +29,8 @@ export default function BookCoverCard({
     <article className={`book tlp-book-cover-card${revealed ? ' is-revealed' : ''}`}>
       <div className={`tlp-book-cover-frame cover ${tone}`}>
         <Link href={href} className="tlp-book-cover-link" aria-label={`${title} — ${author}`}>
-          {cover ? <img className="book-cover-image" src={cover} alt="" loading="lazy" decoding="async" /> : <span className="tlp-book-cover-fallback" aria-hidden="true">{(title || '?').trim().slice(0,1).toUpperCase()}</span>}
-          {aiLabel ? <span className="ai-badge ai-badge--unknown">{aiLabel}</span> : null}
+          {cover ? <img className="book-cover-image" src={cover} alt="" loading="lazy" decoding="async" /> : <span className="tlp-book-cover-fallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 7v14"/><path d="M3 5a2 2 0 0 1 2-2h6v18H5a2 2 0 0 1-2-2z"/><path d="M21 5a2 2 0 0 0-2-2h-6v18h6a2 2 0 0 0 2-2z"/></svg></span>}
+          {aiLabel ? <span className="ai-badge ai-badge--unknown">{/nije navedeno|не заявлено|not declared/i.test(aiLabel) ? 'AI?' : /bez ai|без ии|no ai/i.test(aiLabel) ? 'BEZ AI' : 'AI'}</span> : null}
           {categoryLabel ? <span className="book-cover-category">{categoryLabel}</span> : null}
         </Link>
         <button
