@@ -15,7 +15,7 @@ function NavIcon({ name }: { name: Item['key'] }) {
   const paths: Record<Item['key'], React.ReactNode> = {
     home: <><path d="m3 9.5 9-7 9 7" /><path d="M5 8.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V8.5" /></>,
     top: <><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v4a5 5 0 0 1-10 0z" /><path d="M7 6H5a2 2 0 0 0 0 4h2" /><path d="M17 6h2a2 2 0 0 1 0 4h-2" /></>,
-    catalog: <><rect x="3" y="4" width="4" height="16" rx="1" /><rect x="9" y="4" width="4" height="16" rx="1" /><path d="m15.5 5.5 3.8 1v13.5l-3.8-1z" /></>,
+    catalog: <><path d="M12 7v14" /><path d="M3 5a2 2 0 0 1 2-2h6v18H5a2 2 0 0 1-2-2z" /><path d="M21 5a2 2 0 0 0-2-2h-6v18h6a2 2 0 0 0 2-2z" /></>,
     library: <><rect x="3" y="4" width="4" height="16" rx="1" /><rect x="9" y="4" width="4" height="16" rx="1" /><path d="m15.5 5.5 3.8 1v13.5l-3.8-1z" /></>,
     profile: <><circle cx="12" cy="8" r="4" /><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" /></>,
   };
