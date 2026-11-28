@@ -209,6 +209,13 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
           <div className="tl-home-feature-label"><span className="tl-home-feature-icon">✦</span><div><strong>{x.featured}</strong><span>{l === 'ru' ? 'Подборка из каталога' : l === 'en' ? 'Selected from the catalog' : 'Izbor iz kataloga'}</span></div></div>
         </div>
       </section>
+      <section className="tl-demo-banner">
+        <div>
+          <strong>{l === 'ru' ? 'Демо-приложение TeroLibrary' : l === 'en' ? 'TeroLibrary demo app' : 'TeroLibrary demo aplikacija'}</strong>
+          <span>{l === 'ru' ? 'Android APK · 0.3.7 · бесплатно для теста' : l === 'en' ? 'Android APK · 0.3.7 · free for testing' : 'Android APK · 0.3.7 · besplatno za test'}</span>
+        </div>
+        <a className="btn primary" href="/demo/TeroLibrary-demo.apk" download>{l === 'ru' ? 'Скачать демо' : l === 'en' ? 'Download demo' : 'Preuzmi demo'} →</a>
+      </section>
       <aside className="tl-home-desktop-rail" aria-label={l === 'ru' ? 'Быстрый доступ' : l === 'en' ? 'Quick discovery' : 'Brzo otkrivanje'}>
         <div className="tl-home-rail-heading">
           <span className="eyebrow">TEROLIBRARY</span>

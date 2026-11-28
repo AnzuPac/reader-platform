@@ -13,13 +13,13 @@ type Item = {
 
 function NavIcon({ name }: { name: Item['key'] }) {
   const paths: Record<Item['key'], React.ReactNode> = {
-    home: <path d="M3 10.8 12 3l9 7.8v9.1a1.1 1.1 0 0 1-1.1 1.1h-5.2v-6.2H9.3V21H4.1A1.1 1.1 0 0 1 3 19.9z" />,
-    top: <path d="m12 2.8 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />,
-    catalog: <path d="M4 4h3v16H4zm6 0h3v16h-3zm6 0h3v16h-3z" />,
-    library: <path d="M5 3h12.5A2.5 2.5 0 0 1 20 5.5v15H7.5A2.5 2.5 0 0 1 5 18zM3 6v13a2 2 0 0 0 2 2h1V5H5a2 2 0 0 0-2 1z" />,
-    profile: <path d="M12 12a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4zm-7.5 8.5a7.5 7.5 0 0 1 15 0z" />,
+    home: <><path d="m3 9.5 9-7 9 7" /><path d="M5 8.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V8.5" /></>,
+    top: <><path d="M8 21h8" /><path d="M12 17v4" /><path d="M7 4h10v4a5 5 0 0 1-10 0z" /><path d="M7 6H5a2 2 0 0 0 0 4h2" /><path d="M17 6h2a2 2 0 0 1 0 4h-2" /></>,
+    catalog: <><rect x="3" y="4" width="4" height="16" rx="1" /><rect x="9" y="4" width="4" height="16" rx="1" /><path d="m15.5 5.5 3.8 1v13.5l-3.8-1z" /></>,
+    library: <><rect x="3" y="4" width="4" height="16" rx="1" /><rect x="9" y="4" width="4" height="16" rx="1" /><path d="m15.5 5.5 3.8 1v13.5l-3.8-1z" /></>,
+    profile: <><circle cx="12" cy="8" r="4" /><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" /></>,
   };
-  return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">{paths[name]}</svg>;
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{paths[name]}</svg>;
 }
 
 export default function BottomNavPill({ lang, userId }: { lang: Lang; userId: number | null }) {

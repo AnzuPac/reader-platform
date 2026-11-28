@@ -873,3 +873,9 @@
   border-radius: 12px; background: var(--tlp-soft); color: var(--tlp-text); font-size: 12px;
 }
 .tl-search-page__promo .btn { min-height: 34px; padding: 0 12px; }
+
+/* 2.2.3: баннер демо-приложения на главной */
+.tl-demo-banner { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin:16px 0 0; padding:14px 16px; border:1px solid var(--tlp-line); border-radius:16px; background:var(--tlp-soft); }
+.tl-demo-banner strong { display:block; font-size:15px; }
+.tl-demo-banner span { display:block; margin-top:2px; font-size:12px; color:var(--tlp-muted); }
+.tl-demo-banner .btn { min-height:40px; }
