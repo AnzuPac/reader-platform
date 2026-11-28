@@ -865,3 +865,11 @@
 .tlp-mobile-sheet__panel { background: var(--tlp-panel, #ffffff); }
 .tlp .tlp-mobile-sheet__panel { background: var(--tlp-panel) !important; }
 .tlp-mobile-sheet .chip { background: var(--tlp-soft, #eef2f8); color: var(--tlp-text, #252832); }
+
+/* 2.2.2: плашка «расширенный поиск — в категориях» */
+.tl-search-page__promo {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--tlp-line);
+  border-radius: 12px; background: var(--tlp-soft); color: var(--tlp-text); font-size: 12px;
+}
+.tl-search-page__promo .btn { min-height: 34px; padding: 0 12px; }

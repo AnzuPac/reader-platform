@@ -3,9 +3,9 @@ import { notFound } from 'next/navigation';
 import { listWorks } from '@/lib/repo';
 
 const TEXT = {
-  sr: { title: 'Pretraga', results: 'Rezultati za', all: 'Sve', book: 'Knjige', fanfic: 'Fanfikcija', graphic: 'Grafička literatura', sort: 'Sortiraj', popular: 'Popularno', rating: 'Ocena', fresh: 'Novo', empty: 'Nema rezultata. Probajte drugi upit.', more: 'Sledeća strana', back: 'Prethodna strana', views: 'pregleda', words: 'reči', searchPlaceholder: 'Pretraži naslov, autora, opis' },
-  ru: { title: 'Поиск', results: 'Результаты по запросу', all: 'Все', book: 'Книги', fanfic: 'Фанфики', graphic: 'Графика', sort: 'Сортировка', popular: 'Популярные', rating: 'По рейтингу', fresh: 'Новые', empty: 'Ничего не найдено. Попробуйте другой запрос.', more: 'Следующая страница', back: 'Предыдущая страница', views: 'просмотров', words: 'слов', searchPlaceholder: 'Поиск по названию, автору, описанию' },
-  en: { title: 'Search', results: 'Results for', all: 'All', book: 'Books', fanfic: 'Fan fiction', graphic: 'Graphic', sort: 'Sort', popular: 'Popular', rating: 'Top rated', fresh: 'New', empty: 'No results. Try another query.', more: 'Next page', back: 'Previous page', views: 'views', words: 'words', searchPlaceholder: 'Search title, author, description' },
+  sr: { title: 'Pretraga', results: 'Rezultati za', all: 'Sve', book: 'Knjige', fanfic: 'Fanfikcija', graphic: 'Grafička literatura', sort: 'Sortiraj', popular: 'Popularno', rating: 'Ocena', fresh: 'Novo', empty: 'Nema rezultata. Probajte drugi upit.', more: 'Sledeća strana', back: 'Prethodna strana', views: 'pregleda', words: 'reči', searchPlaceholder: 'Pretraži naslov, autora, opis', promo: 'Za naprednu pretragu idite u kategorije kataloga', promoCta: 'Kategorije' },
+  ru: { title: 'Поиск', results: 'Результаты по запросу', all: 'Все', book: 'Книги', fanfic: 'Фанфики', graphic: 'Графика', sort: 'Сортировка', popular: 'Популярные', rating: 'По рейтингу', fresh: 'Новые', empty: 'Ничего не найдено. Попробуйте другой запрос.', more: 'Следующая страница', back: 'Предыдущая страница', views: 'просмотров', words: 'слов', searchPlaceholder: 'Поиск по названию, автору, описанию', promo: 'За расширенным поиском идите в категории каталога', promoCta: 'Категории' },
+  en: { title: 'Search', results: 'Results for', all: 'All', book: 'Books', fanfic: 'Fan fiction', graphic: 'Graphic', sort: 'Sort', popular: 'Popular', rating: 'Top rated', fresh: 'New', empty: 'No results. Try another query.', more: 'Next page', back: 'Previous page', views: 'views', words: 'words', searchPlaceholder: 'Search title, author, description', promo: 'For advanced search go to catalog categories', promoCta: 'Categories' },
 } as const;
 
 export default async function SearchPage({ params, searchParams }: { params: Promise<{ lang: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -47,6 +47,10 @@ export default async function SearchPage({ params, searchParams }: { params: Pro
           <Link href={qs({ sort: 'rating', page: '1' })} className={sort === 'rating' ? 'is-active' : ''}>{t.rating}</Link>
           <Link href={qs({ sort: 'fresh', page: '1' })} className={sort === 'fresh' ? 'is-active' : ''}>{t.fresh}</Link>
         </div>
+      </div>
+      <div className="tl-search-page__promo">
+        <span>{t.promo}</span>
+        <Link href={`/${lang}/catalog`} className="btn">{t.promoCta} →</Link>
       </div>
       <div className="tl-search-page__filters">
         {chip('all', t.all)}{chip('book', t.book)}{chip('fanfic', t.fanfic)}{chip('graphic', t.graphic)}
