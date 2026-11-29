@@ -985,3 +985,10 @@ html[data-immersive="1"] .shell { padding-top: 10px !important; }
 .tl-offline-meta { font-size:11px; color:var(--tlp-muted); }
 .tl-offline-read { flex:0 0 auto; min-height:36px; padding:0 14px; }
 @media (max-width:420px){ .tl-offline-card { flex-wrap:wrap; } .tl-offline-read { width:100%; justify-content:center; } }
+
+/* 2.3.4: сепия для всего окружения */
+.tlp[data-reader-sepia="1"] {
+  --tlp-bg: #f4ecd8 !important; --tlp-panel: #efe4cc !important;
+  --tlp-text: #3a3226 !important; --tlp-muted: #7a6b55 !important;
+  --tlp-line: #d8c9a8 !important; --tlp-soft: #eadfc6 !important;
+}

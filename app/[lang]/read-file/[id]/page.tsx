@@ -10,6 +10,7 @@ import { parseFb2 } from '@/lib/fb2';
 import { isLang, type Lang } from '@/lib/i18n';
 import ReaderSettings from '@/components/ReaderSettings';
 import ReaderImmersive from '@/components/ReaderImmersive';
+import ReaderPager from '@/components/ReaderPager';
 
 export const dynamic = 'force-dynamic';
 
@@ -51,6 +52,7 @@ export default async function ReadFilePage({ params, searchParams }: { params: P
         </div>
       </div>
       <ReaderSettings lang={l} />
+      <ReaderPager />
       <ReaderImmersive />
     </>
   );

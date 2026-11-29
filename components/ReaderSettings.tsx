@@ -4,6 +4,12 @@ import type { Lang } from '@/lib/i18n';
 
 type Theme = 'dark' | 'light' | 'sepia';
 
+const GLOBAL: Record<Theme, Record<string, string>> = {
+  dark: { '--tlp-bg': '#150f21', '--tlp-panel': '#1e1830', '--tlp-text': '#e4ddf2', '--tlp-muted': '#a99fc0', '--tlp-line': '#332a44', '--tlp-soft': '#241d36' },
+  light: { '--tlp-bg': '#ffffff', '--tlp-panel': '#f5f7fb', '--tlp-text': '#1f2329', '--tlp-muted': '#5f6b7c', '--tlp-line': '#dde4ee', '--tlp-soft': '#eef2f8' },
+  sepia: { '--tlp-bg': '#f4ecd8', '--tlp-panel': '#efe4cc', '--tlp-text': '#3a3226', '--tlp-muted': '#7a6b55', '--tlp-line': '#d8c9a8', '--tlp-soft': '#eadfc6' },
+};
+
 const THEMES: Record<Theme, { bg: string; fg: string; label: string }> = {
   dark: { bg: '#150f21', fg: '#e4ddf2', label: 'Tamna' },
   light: { bg: '#ffffff', fg: '#1f2329', label: 'Svetla' },
@@ -42,17 +48,28 @@ export default function ReaderSettings({ lang = 'sr' }: { lang?: Lang }) {
     root.style.setProperty('--reader-font', p.font || FONTS[0].value);
     root.dataset.readerMode = p.mode;
     root.dataset.readerDir = p.dir;
+    const shell = document.querySelector<HTMLElement>('.tlp') || root;
+    Object.entries(GLOBAL[p.theme]).forEach(([k, v]) => shell.style.setProperty(k, v));
+    shell.setAttribute('data-theme', p.theme === 'sepia' ? 'light' : p.theme);
+    if (p.theme === 'sepia') shell.setAttribute('data-reader-sepia', '1');
+    else shell.removeAttribute('data-reader-sepia');
+    // Окружение должно перекрашиваться целиком, иначе контраст убивает.
+    document.documentElement.style.setProperty('background', t.bg, 'important');
+    document.body.style.setProperty('background', t.bg, 'important');
+    document.body.style.setProperty('color', t.fg, 'important');
+    shell.style.setProperty('background', t.bg, 'important');
+    shell.style.setProperty('color', t.fg, 'important');
 
     // Инлайн !important: перебивает унаследованные правила с !important.
     const q = document.querySelector<HTMLElement>('.tl-screen--reader .prose-reader, .reader');
-    const s = document.querySelector<HTMLElement>('.tl-screen--reader .reader-surface, .reader');
+    const s = document.querySelector<HTMLElement>('.tl-screen--reader .reader-surface');
     if (q) {
       q.style.setProperty('font-size', `${p.size}px`, 'important');
       q.style.setProperty('line-height', String(p.lh), 'important');
       q.style.setProperty('font-family', p.font || FONTS[0].value, 'important');
       q.style.setProperty('color', t.fg, 'important');
       if (p.mode === 'paged') {
-        q.style.setProperty('height', '100%', 'important');
+        q.style.setProperty('height', 'calc(100dvh - 170px)', 'important');
         q.style.setProperty('column-width', 'calc(100vw - 56px)', 'important');
         q.style.setProperty('column-gap', '56px', 'important');
         q.style.setProperty('overflow-x', 'auto', 'important');
@@ -106,6 +123,16 @@ export default function ReaderSettings({ lang = 'sr' }: { lang?: Lang }) {
       apply(loaded);
       try { localStorage.setItem('reader_prefs', JSON.stringify(loaded)); } catch {}
     }).catch(() => {});
+    return () => {
+      const shell = document.querySelector<HTMLElement>('.tlp') || document.documentElement;
+      ['--tlp-bg','--tlp-panel','--tlp-text','--tlp-muted','--tlp-line','--tlp-soft'].forEach((k) => shell.style.removeProperty(k));
+      shell.removeAttribute('data-theme');
+      shell.removeAttribute('data-reader-sepia');
+      ['background','color'].forEach((k) => shell.style.removeProperty(k));
+      document.documentElement.style.removeProperty('background');
+      document.body.style.removeProperty('background');
+      document.body.style.removeProperty('color');
+    };
   }, []);
 
   function update(part: Partial<Prefs>) {
