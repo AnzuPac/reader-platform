@@ -43,6 +43,7 @@ export default function MyFiles({ lang }: { lang: 'sr' | 'ru' | 'en' }) {
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [dragging, setDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const load = useCallback(async () => {
@@ -86,26 +87,35 @@ export default function MyFiles({ lang }: { lang: 'sr' | 'ru' | 'en' }) {
 
   return (
     <section className="space-y-4">
-      <div className="card flex flex-wrap items-center justify-between gap-3 p-4">
-        <div>
+      <div className="card p-4">
+        <div className="mb-3">
           <h2 className="text-lg font-bold">{t.title}</h2>
           <p className="text-xs muted">{t.hint}</p>
         </div>
-        <div className="flex items-center gap-3">
-          <input
-            ref={inputRef}
-            type="file"
-            accept=".epub,.fb2,.txt,.pdf,.cbz,.cbr"
-            className="hidden"
-            onChange={(event) => {
-              const file = event.target.files?.[0];
-              if (file) void upload(file);
-              event.target.value = '';
-            }}
-          />
-          <button type="button" className="btn btn-primary" disabled={busy} onClick={() => inputRef.current?.click()}>
-            {busy ? t.busy : t.add}
-          </button>
+        <input
+          ref={inputRef}
+          type="file"
+          accept=".epub,.fb2,.txt,.pdf,.cbz,.cbr"
+          className="hidden"
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            if (file) void upload(file);
+            event.target.value = '';
+          }}
+        />
+        <div
+          role="button"
+          tabIndex={0}
+          onClick={() => inputRef.current?.click()}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') inputRef.current?.click(); }}
+          onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
+          onDragLeave={() => setDragging(false)}
+          onDrop={(e) => { e.preventDefault(); setDragging(false); const f = e.dataTransfer.files?.[0]; if (f) void upload(f); }}
+          className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed p-8 text-center transition ${dragging ? 'border-[var(--tlp-a)] bg-[var(--tlp-soft)]' : 'border-[var(--tlp-line)]'}`}
+        >
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 16V4" /><path d="m7 9 5-5 5 5" /><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" /></svg>
+          <strong>{busy ? t.busy : (lang === 'ru' ? 'Перетащите книгу или нажмите' : lang === 'en' ? 'Drop a book or tap' : 'Prevucite knjigu ili dodirnite')}</strong>
+          <span className="text-xs muted">EPUB · FB2 · TXT · PDF · CBZ · CBR</span>
         </div>
       </div>
 
@@ -144,9 +154,7 @@ export default function MyFiles({ lang }: { lang: 'sr' | 'ru' | 'en' }) {
               </div>
               {book.file_id ? (
                 <>
-                  {(book.format === 'txt' || book.format === 'pdf') ? (
-                    <a className="btn btn-primary" href={`/${lang}/read-file/${book.file_id}`}>{TXT[lang].read}</a>
-                  ) : null}
+                  <a className="btn btn-primary" href={`/${lang}/read-file/${book.file_id}`}>{TXT[lang].read}</a>
                   <a className="btn btn-ghost" href={`/api/library/files/${book.file_id}`}>{t.download}</a>
                   <button type="button" className="btn btn-ghost" onClick={() => remove(book.file_id as number)}>{t.remove}</button>
                 </>
