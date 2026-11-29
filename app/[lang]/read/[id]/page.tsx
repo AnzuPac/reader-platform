@@ -13,6 +13,7 @@ import ChapterAnnotations from '@/components/ChapterAnnotations';
 import ReaderTTS from '@/components/ReaderTTS';
 import AdSlot from '@/components/AdSlot';
 import ReaderSettings from '@/components/ReaderSettings';
+import ReaderPager from '@/components/ReaderPager';
 import ChapterBody from '@/components/ChapterBody';
 import Comments from '@/components/Comments';
 import ComicReader from '@/components/ComicReader';
@@ -227,6 +228,7 @@ export default async function ReadPage({
         </aside>
       </div>
       <ReaderSettings lang={l} />
+          <ReaderPager />
     </main>
   );
 }

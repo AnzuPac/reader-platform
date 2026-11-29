@@ -17,7 +17,9 @@ const FONTS = [
   { label: 'Verdana', value: 'Verdana, sans-serif' },
 ];
 
-type Prefs = { size: number; lh: number; theme: Theme; font: string };
+type Mode = 'scroll' | 'paged';
+type Dir = 'ltr' | 'rtl';
+type Prefs = { size: number; lh: number; theme: Theme; font: string; mode: Mode; dir: Dir };
 
 const COPY: Record<Lang, { title: string; size: string; spacing: string; font: string; theme: string; light: string; dark: string; sepia: string; settings: string }> = {
   sr: { title: 'Podešavanja čitanja', size: 'Veličina teksta', spacing: 'Prored', font: 'Font', theme: 'Tema', light: 'Svetla', dark: 'Tamna', sepia: 'Sepija', settings: 'Podešavanja čitanja' },
@@ -28,7 +30,7 @@ const COPY: Record<Lang, { title: string; size: string; spacing: string; font: s
 export default function ReaderSettings({ lang = 'sr' }: { lang?: Lang }) {
   const c = COPY[lang];
   const [open, setOpen] = useState(false);
-  const [prefs, setPrefs] = useState<Prefs>({ size: 18, lh: 1.9, theme: 'dark', font: FONTS[0].value });
+  const [prefs, setPrefs] = useState<Prefs>({ size: 18, lh: 1.9, theme: 'dark', font: FONTS[0].value, mode: 'scroll', dir: 'ltr' });
 
   function apply(p: Prefs) {
     const t = THEMES[p.theme];
@@ -38,6 +40,39 @@ export default function ReaderSettings({ lang = 'sr' }: { lang?: Lang }) {
     root.style.setProperty('--reader-bg', t.bg);
     root.style.setProperty('--reader-fg', t.fg);
     root.style.setProperty('--reader-font', p.font || FONTS[0].value);
+    root.dataset.readerMode = p.mode;
+    root.dataset.readerDir = p.dir;
+
+    // Инлайн !important: перебивает унаследованные правила с !important.
+    const q = document.querySelector<HTMLElement>('.tl-screen--reader .prose-reader');
+    const s = document.querySelector<HTMLElement>('.tl-screen--reader .reader-surface');
+    if (q) {
+      q.style.setProperty('font-size', `${p.size}px`, 'important');
+      q.style.setProperty('line-height', String(p.lh), 'important');
+      q.style.setProperty('font-family', p.font || FONTS[0].value, 'important');
+      q.style.setProperty('color', t.fg, 'important');
+      if (p.mode === 'paged') {
+        q.style.setProperty('height', '100%', 'important');
+        q.style.setProperty('column-width', 'calc(100vw - 56px)', 'important');
+        q.style.setProperty('column-gap', '56px', 'important');
+        q.style.setProperty('overflow-x', 'auto', 'important');
+        q.style.setProperty('overflow-y', 'hidden', 'important');
+        q.style.setProperty('scroll-snap-type', 'x mandatory', 'important');
+      } else {
+        ['height','column-width','column-gap','overflow-x','overflow-y','scroll-snap-type'].forEach((k) => q.style.removeProperty(k));
+      }
+    }
+    if (s) {
+      s.style.setProperty('background', t.bg, 'important');
+      s.style.setProperty('color', t.fg, 'important');
+      if (p.mode === 'paged') {
+        s.style.setProperty('height', 'calc(100dvh - 150px)', 'important');
+        s.style.setProperty('overflow', 'hidden', 'important');
+      } else {
+        s.style.removeProperty('height');
+        s.style.removeProperty('overflow');
+      }
+    }
   }
 
   useEffect(() => {
@@ -50,7 +85,7 @@ export default function ReaderSettings({ lang = 'sr' }: { lang?: Lang }) {
         setPrefs(p);
         apply(p);
       } else {
-        apply({ size: 18, lh: 1.9, theme: 'dark', font: FONTS[0].value });
+        apply({ size: 18, lh: 1.9, theme: 'dark', font: FONTS[0].value, mode: 'scroll', dir: 'ltr' });
       }
     } catch {}
 
@@ -64,6 +99,8 @@ export default function ReaderSettings({ lang = 'sr' }: { lang?: Lang }) {
         lh: Number(p.line_height) || 1.9,
         theme: ['light', 'dark', 'sepia'].includes(p.theme) ? p.theme : 'dark',
         font: p.font_family || FONTS[0].value,
+        mode: p.mode === 'paged' ? 'paged' : 'scroll',
+        dir: p.dir === 'rtl' ? 'rtl' : 'ltr',
       };
       setPrefs(loaded);
       apply(loaded);
@@ -78,7 +115,7 @@ export default function ReaderSettings({ lang = 'sr' }: { lang?: Lang }) {
     try { localStorage.setItem('reader_prefs', JSON.stringify(p)); } catch {}
     fetch('/api/reader/settings', {
       method: 'PUT', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ font_size: p.size, line_height: p.lh, theme: p.theme, font_family: p.font }),
+      body: JSON.stringify({ font_size: p.size, line_height: p.lh, theme: p.theme, font_family: p.font, mode: p.mode, dir: p.dir }),
     }).catch(() => {});
   }
 
@@ -125,6 +162,22 @@ export default function ReaderSettings({ lang = 'sr' }: { lang?: Lang }) {
                 {k === 'light' ? c.light : k === 'dark' ? c.dark : c.sepia}
               </button>
             ))}
+          </div>
+
+          <div className="mb-1 mt-3 text-sm muted">{lang === 'ru' ? 'Режим чтения' : lang === 'en' ? 'Reading mode' : 'Režim čitanja'}</div>
+          <div className="mb-3 flex gap-1">
+            <button onClick={() => update({ mode: 'scroll' })} className={`flex-1 rounded px-2 py-1 text-xs font-semibold ${prefs.mode === 'scroll' ? 'bg-brand text-white' : 'border border-line text-mist'}`}>
+              {lang === 'ru' ? 'Скролл' : lang === 'en' ? 'Scroll' : 'Skrol'}
+            </button>
+            <button onClick={() => update({ mode: 'paged' })} className={`flex-1 rounded px-2 py-1 text-xs font-semibold ${prefs.mode === 'paged' ? 'bg-brand text-white' : 'border border-line text-mist'}`}>
+              {lang === 'ru' ? 'Страницы' : lang === 'en' ? 'Pages' : 'Stranice'}
+            </button>
+          </div>
+
+          <div className="mb-1 text-sm muted">{lang === 'ru' ? 'Листание' : lang === 'en' ? 'Page turn' : 'Listanje'}</div>
+          <div className="flex gap-1">
+            <button onClick={() => update({ dir: 'ltr' })} className={`flex-1 rounded px-2 py-1 text-xs font-semibold ${prefs.dir === 'ltr' ? 'bg-brand text-white' : 'border border-line text-mist'}`}>→</button>
+            <button onClick={() => update({ dir: 'rtl' })} className={`flex-1 rounded px-2 py-1 text-xs font-semibold ${prefs.dir === 'rtl' ? 'bg-brand text-white' : 'border border-line text-mist'}`}>←</button>
           </div>
         </div>
       ) : null}

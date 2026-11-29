@@ -98,6 +98,9 @@ export default async function LibraryPage({
         ))}
       </nav>
 
+      <div className="mb-5">
+        <Link href={`/${l}/library?tab=files`} className="btn btn-primary">＋ {l === 'ru' ? 'Добавить книгу' : l === 'en' ? 'Add book' : 'Dodaj knjigu'}</Link>
+      </div>
       <nav className="mb-5 flex flex-wrap gap-2" aria-label="Library category">
         {(['all', 'book', 'fanfic', 'manga'] as const).map((cat) => {
           const labels: Record<Lang, Record<typeof cat, string>> = {

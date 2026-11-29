@@ -916,3 +916,43 @@
 @media (max-width: 767px) {
   body { padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important; }
 }
+
+/* 2.3.0: настройки читалки, тёмная тема, режим страниц */
+.tlp .tl-screen--reader .reader-surface {
+  background: var(--reader-bg, var(--tlp-panel)) !important;
+  color: var(--reader-fg, var(--tlp-text)) !important;
+  border-color: color-mix(in srgb, var(--reader-fg, #888) 16%, transparent) !important;
+}
+.tlp .tl-screen--reader .prose-reader,
+.tlp .reader-surface .prose-reader {
+  font-family: var(--reader-font, Georgia, serif) !important;
+  font-size: var(--reader-size, 18px) !important;
+  line-height: var(--reader-lh, 1.9) !important;
+  color: var(--reader-fg, var(--tlp-text)) !important;
+}
+.tlp[data-reader-mode="paged"] .tl-screen--reader .reader-surface {
+  height: calc(100dvh - 150px); overflow: hidden;
+}
+.tlp[data-reader-mode="paged"] .tl-screen--reader .prose-reader {
+  height: 100%;
+  column-width: calc(100vw - 56px);
+  column-gap: 56px;
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; scroll-behavior: smooth;
+}
+.tlp[data-reader-mode="paged"] .prose-reader > * { break-inside: avoid; }
+.tlp-reader-pager {
+  position: fixed; left: 50%; bottom: 92px; transform: translateX(-50%);
+  display: flex; gap: 12px; z-index: 95;
+}
+.tlp-reader-pager button {
+  width: 50px; height: 50px; border-radius: 50%;
+  border: 1px solid var(--tlp-line); background: var(--tlp-panel); color: var(--tlp-text);
+  font-size: 24px; line-height: 1; box-shadow: 0 8px 24px rgba(20,30,45,.18);
+}
+/* защита от переполнения карточек */
+.tlp .grid > * { min-width: 0; }
+.tlp .book { max-width: 100%; }
+.tlp .book-cover-frame, .tlp .book-cover-image { max-width: 100%; }
+.tlp main { overflow-x: clip; }
+.tlp .tl-home-content-section { margin-top: 28px !important; }
