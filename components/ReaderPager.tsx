@@ -51,8 +51,20 @@ export default function ReaderPager() {
 
   const styleBtn: React.CSSProperties = { width: 46, height: 46, borderRadius: 23, border: '1px solid var(--tlp-line)', background: 'var(--tlp-panel)', color: 'var(--tlp-text)', fontSize: 22, lineHeight: 1 };
 
+  const rtl = document.documentElement.dataset.readerDir === 'rtl';
   return (
-    <div className="tlp-reader-pager" style={{ position: 'fixed', left: '50%', bottom: '92px', transform: 'translateX(-50%)', display: 'flex', alignItems: 'center', gap: 10, zIndex: 95 }}>
+    <>
+      <div
+        className="tlp-reader-zone tlp-reader-zone--left"
+        aria-hidden="true"
+        onClick={(e) => { e.stopPropagation(); go(rtl ? page + 1 : page - 1); }}
+      />
+      <div
+        className="tlp-reader-zone tlp-reader-zone--right"
+        aria-hidden="true"
+        onClick={(e) => { e.stopPropagation(); go(rtl ? page - 1 : page + 1); }}
+      />
+      <div className="tlp-reader-pager" style={{ position: 'fixed', left: '50%', bottom: '92px', transform: 'translateX(-50%)', display: 'flex', alignItems: 'center', gap: 10, zIndex: 95 }}>
       <button type="button" style={styleBtn} onClick={() => go(page - 1)} aria-label="Previous page">‹</button>
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
         <input
@@ -65,6 +77,7 @@ export default function ReaderPager() {
         <span style={{ fontSize: 12, color: 'var(--tlp-muted)' }}>/ {total}</span>
       </div>
       <button type="button" style={styleBtn} onClick={() => go(page + 1)} aria-label="Next page">›</button>
-    </div>
+      </div>
+    </>
   );
 }

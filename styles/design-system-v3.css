@@ -1012,3 +1012,8 @@ html[data-immersive="1"] .shell { padding-top: 10px !important; }
 .tlp .tlp-book-cover-overlay { z-index: 2; }
 .tlp .ai-badge, .tlp .book-cover-category { z-index: 4; }
 .tlp .tlp-book-info-toggle { z-index: 5; }
+
+/* 2.3.6: тап-зоны листания как в ReadEra */
+.tlp-reader-zone { position: fixed; top: 0; bottom: 0; width: 18%; z-index: 90; touch-action: manipulation; }
+.tlp-reader-zone--left { left: 0; }
+.tlp-reader-zone--right { right: 0; }
