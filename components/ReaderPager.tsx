@@ -3,27 +3,68 @@ import { useEffect, useState } from 'react';
 
 export default function ReaderPager() {
   const [paged, setPaged] = useState(false);
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(1);
+
+  const container = () => document.querySelector<HTMLElement>('.tl-screen--reader .prose-reader, .reader');
+  const measure = () => {
+    const el = container();
+    if (!el) return;
+    const w = el.clientWidth || 1;
+    const t = Math.max(1, Math.ceil((el.scrollWidth - 2) / w));
+    setTotal(t);
+    setPage(Math.min(t, Math.max(1, Math.round(el.scrollLeft / w) + 1)));
+  };
+
   useEffect(() => {
-    const check = () => setPaged(document.documentElement.dataset.readerMode === 'paged');
+    const check = () => {
+      const on = document.documentElement.dataset.readerMode === 'paged';
+      setPaged(on);
+      if (on) setTimeout(measure, 60);
+    };
     check();
     const obs = new MutationObserver(check);
     obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-reader-mode'] });
-    return () => obs.disconnect();
+    const el = container();
+    const onScroll = () => measure();
+    el?.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', measure);
+    return () => {
+      obs.disconnect();
+      el?.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', measure);
+    };
   }, []);
+
   if (!paged) return null;
-  function turn(sign: number) {
-    const el = (document.querySelector('.tl-screen--reader .prose-reader, .tl-screen--reader .reader, .reader') as HTMLElement | null);
+
+  function go(n: number) {
+    const el = container();
     if (!el) return;
-    const rtl = document.documentElement.dataset.readerDir === 'rtl';
-    const step = (rtl ? -1 : 1) * sign * Math.max(el.clientWidth, window.innerWidth - 64);
-    el.scrollBy({ left: step, behavior: 'smooth' });
-    const surface = document.querySelector('.tl-screen--reader .reader-surface') as HTMLElement | null;
-    if (surface && el.scrollWidth <= el.clientWidth + 2) surface.scrollBy({ left: step, behavior: 'smooth' });
+    const w = el.clientWidth || 1;
+    const t = Math.max(1, Math.ceil((el.scrollWidth - 2) / w));
+    const target = Math.min(t, Math.max(1, n));
+    const left = Math.min((target - 1) * w, Math.max(0, el.scrollWidth - el.clientWidth));
+    el.scrollTo({ left, behavior: 'smooth' });
+    setPage(target);
   }
+
+  const styleBtn: React.CSSProperties = { width: 46, height: 46, borderRadius: 23, border: '1px solid var(--tlp-line)', background: 'var(--tlp-panel)', color: 'var(--tlp-text)', fontSize: 22, lineHeight: 1 };
+
   return (
-    <div className="tlp-reader-pager" style={{ position: 'fixed', left: '50%', bottom: '96px', transform: 'translateX(-50%)', display: 'flex', gap: '12px', zIndex: 95 }}>
-      <button type="button" onClick={() => turn(-1)} aria-label="Previous page" style={{ width: 50, height: 50, borderRadius: 25, border: '1px solid var(--tlp-line)', background: 'var(--tlp-panel)', color: 'var(--tlp-text)', fontSize: 24 }}>‹</button>
-      <button type="button" onClick={() => turn(1)} aria-label="Next page" style={{ width: 50, height: 50, borderRadius: 25, border: '1px solid var(--tlp-line)', background: 'var(--tlp-panel)', color: 'var(--tlp-text)', fontSize: 24 }}>›</button>
+    <div className="tlp-reader-pager" style={{ position: 'fixed', left: '50%', bottom: '92px', transform: 'translateX(-50%)', display: 'flex', alignItems: 'center', gap: 10, zIndex: 95 }}>
+      <button type="button" style={styleBtn} onClick={() => go(page - 1)} aria-label="Previous page">‹</button>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+        <input
+          type="number" min={1} max={total} value={page}
+          onChange={(e) => setPage(Number(e.target.value) || 1)}
+          onKeyDown={(e) => { if (e.key === 'Enter') go(Number((e.target as HTMLInputElement).value) || 1); }}
+          aria-label="Page number"
+          style={{ width: 56, height: 42, textAlign: 'center', borderRadius: 10, border: '1px solid var(--tlp-line)', background: 'var(--tlp-panel)', color: 'var(--tlp-text)', fontSize: 14 }}
+        />
+        <span style={{ fontSize: 12, color: 'var(--tlp-muted)' }}>/ {total}</span>
+      </div>
+      <button type="button" style={styleBtn} onClick={() => go(page + 1)} aria-label="Next page">›</button>
     </div>
   );
 }
