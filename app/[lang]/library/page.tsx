@@ -120,11 +120,14 @@ export default async function LibraryPage({
           </div>
           <ul className="grid gap-2 sm:grid-cols-2">
             {offlineBooks.map((b) => (
-              <li key={b.id} className="card flex items-center gap-3 p-3">
-                <span className="rounded bg-black/5 px-2 py-1 text-xs font-bold uppercase">{b.format}</span>
-                <Link href={`/${l}/read-file/${b.file_id}`} className="min-w-0 flex-1 truncate font-semibold">{b.title}</Link>
-                <span className="tl-offline-badge">{l === 'ru' ? 'Офлайн' : l === 'en' ? 'Offline' : 'Offline'}</span>
-                <Link className="btn btn-primary" href={`/${l}/read-file/${b.file_id}`}>{l === 'ru' ? 'Читать' : l === 'en' ? 'Read' : 'Čitaj'}</Link>
+              <li key={b.id} className="card tl-offline-card">
+                <span className="tl-offline-cover" aria-hidden="true">{b.format.toUpperCase()}</span>
+                <div className="tl-offline-body">
+                  <Link href={`/${l}/read-file/${b.file_id}`} className="tl-offline-title">{b.title}</Link>
+                  <span className="tl-offline-meta">{b.format.toUpperCase()} · {l === 'ru' ? 'личная книга' : l === 'en' ? 'personal book' : 'lična knjiga'}</span>
+                  <span className="tl-offline-badge">{l === 'ru' ? 'Офлайн' : l === 'en' ? 'Offline' : 'Offline'}</span>
+                </div>
+                <Link className="btn btn-primary tl-offline-read" href={`/${l}/read-file/${b.file_id}`}>{l === 'ru' ? 'Читать' : l === 'en' ? 'Read' : 'Čitaj'}</Link>
               </li>
             ))}
           </ul>

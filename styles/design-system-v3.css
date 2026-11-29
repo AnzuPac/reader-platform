@@ -974,3 +974,14 @@ html[data-immersive="1"] .shell { padding-top: 10px !important; }
   color: var(--tlp-a-strong); font-size: 10px; font-weight: 800; letter-spacing: .02em;
   white-space: nowrap;
 }
+
+/* 2.3.3: нормальные карточки офлайн-книг */
+.tl-offline-card { display:flex; align-items:center; gap:12px; padding:12px; border-radius:14px; }
+.tl-offline-cover { flex:0 0 52px; width:52px; height:68px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(150deg,#4f5f7a,#2f3b4d); color:#fff; font-size:11px; font-weight:800; letter-spacing:.04em; }
+.tl-offline-body { min-width:0; flex:1 1 auto; display:flex; flex-direction:column; gap:3px; align-items:flex-start; }
+.tl-offline-title { font-weight:700; font-size:14px; line-height:1.25; color:var(--tlp-text); text-decoration:none;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.tl-offline-meta { font-size:11px; color:var(--tlp-muted); }
+.tl-offline-read { flex:0 0 auto; min-height:36px; padding:0 14px; }
+@media (max-width:420px){ .tl-offline-card { flex-wrap:wrap; } .tl-offline-read { width:100%; justify-content:center; } }

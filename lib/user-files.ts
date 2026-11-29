@@ -103,7 +103,8 @@ export function detectFormat(buffer: Buffer, extRaw: string): FormatCheck {
 }
 
 export function userFilesDir(): string {
-  return path.join(process.env.SQLITE_DIR || path.join(process.cwd(), 'data'), 'user-files');
+  // Файлы должны лежать на постоянном volume (data/storage), иначе пересоздание контейнера их теряет.
+  return path.join(process.env.USER_FILES_DIR || path.join(process.cwd(), 'data', 'storage'), 'user-files');
 }
 
 /** Возвращает относительный путь для БД; абсолютный путь никогда не храним. */
