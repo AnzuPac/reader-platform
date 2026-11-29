@@ -5,6 +5,8 @@ export function turnstileSiteKey(): string {
 }
 
 export function turnstileEnforced(): boolean {
+  // Бета-режим: капча отключена флагом, ключ подключается позже.
+  if (process.env.TURNSTILE_OPTIONAL === '1') return false;
   return Boolean(process.env.TURNSTILE_SECRET_KEY) || process.env.TURNSTILE_ENFORCE === '1';
 }
 
