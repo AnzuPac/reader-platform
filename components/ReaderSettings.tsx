@@ -70,7 +70,7 @@ export default function ReaderSettings({ lang = 'sr' }: { lang?: Lang }) {
       q.style.setProperty('color', t.fg, 'important');
       if (p.mode === 'paged') {
         q.style.setProperty('height', 'calc(100dvh - 170px)', 'important');
-        q.style.setProperty('column-width', '100%', 'important');
+        q.style.setProperty('column-width', 'calc(100vw - 32px)', 'important');
         q.style.setProperty('column-gap', '0px', 'important');
         q.style.setProperty('overflow-x', 'auto', 'important');
         q.style.setProperty('overflow-y', 'hidden', 'important');
