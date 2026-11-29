@@ -8,6 +8,8 @@ import { normalizeText, splitParagraphs } from '@/lib/personal-reader';
 import { parseEpub, listComicPages } from '@/lib/epub';
 import { parseFb2 } from '@/lib/fb2';
 import { isLang, type Lang } from '@/lib/i18n';
+import ReaderSettings from '@/components/ReaderSettings';
+import ReaderImmersive from '@/components/ReaderImmersive';
 
 export const dynamic = 'force-dynamic';
 
@@ -40,13 +42,17 @@ export default async function ReadFilePage({ params, searchParams }: { params: P
 
   const back = `/${l}/library?tab=files`;
   const bar = (
-    <div className="readerbar">
-      <Link className="btn btn-ghost" href={back}>← {t.back}</Link>
-      <div className="flex items-center gap-2">
-        <span className="text-xs muted">{file.format.toUpperCase()}</span>
-        <a className="btn" href={`/api/library/files/${file.id}`}>{t.download}</a>
+    <>
+      <div className="readerbar">
+        <Link className="btn btn-ghost" href={back}>← {t.back}</Link>
+        <div className="flex items-center gap-2">
+          <span className="text-xs muted">{file.format.toUpperCase()}</span>
+          <a className="btn" href={`/api/library/files/${file.id}`}>{t.download}</a>
+        </div>
       </div>
-    </div>
+      <ReaderSettings lang={l} />
+      <ReaderImmersive />
+    </>
   );
 
   if (file.format === 'txt') {

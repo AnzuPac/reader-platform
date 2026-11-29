@@ -44,8 +44,8 @@ export default function ReaderSettings({ lang = 'sr' }: { lang?: Lang }) {
     root.dataset.readerDir = p.dir;
 
     // Инлайн !important: перебивает унаследованные правила с !important.
-    const q = document.querySelector<HTMLElement>('.tl-screen--reader .prose-reader');
-    const s = document.querySelector<HTMLElement>('.tl-screen--reader .reader-surface');
+    const q = document.querySelector<HTMLElement>('.tl-screen--reader .prose-reader, .reader');
+    const s = document.querySelector<HTMLElement>('.tl-screen--reader .reader-surface, .reader');
     if (q) {
       q.style.setProperty('font-size', `${p.size}px`, 'important');
       q.style.setProperty('line-height', String(p.lh), 'important');

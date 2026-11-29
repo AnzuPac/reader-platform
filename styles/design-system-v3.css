@@ -956,3 +956,12 @@
 .tlp .book-cover-frame, .tlp .book-cover-image { max-width: 100%; }
 .tlp main { overflow-x: clip; }
 .tlp .tl-home-content-section { margin-top: 28px !important; }
+
+/* 2.3.1: иммерсивное чтение + закреплённые настройки */
+.tlp-reader-settings { position: fixed !important; right: 16px !important; bottom: calc(16px + env(safe-area-inset-bottom)) !important; z-index: 120 !important; }
+html[data-immersive="1"] .tlp-site-header,
+html[data-immersive="1"] .tlp-bottom-nav,
+html[data-immersive="1"] .tlp-site-footer,
+html[data-immersive="1"] .readerbar { display: none !important; }
+html[data-immersive="1"] .tl-screen--reader,
+html[data-immersive="1"] .shell { padding-top: 10px !important; }

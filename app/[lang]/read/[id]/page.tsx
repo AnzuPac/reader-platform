@@ -14,6 +14,7 @@ import ReaderTTS from '@/components/ReaderTTS';
 import AdSlot from '@/components/AdSlot';
 import ReaderSettings from '@/components/ReaderSettings';
 import ReaderPager from '@/components/ReaderPager';
+import ReaderImmersive from '@/components/ReaderImmersive';
 import ChapterBody from '@/components/ChapterBody';
 import Comments from '@/components/Comments';
 import ComicReader from '@/components/ComicReader';
@@ -229,6 +230,7 @@ export default async function ReadPage({
       </div>
       <ReaderSettings lang={l} />
           <ReaderPager />
+          <ReaderImmersive />
     </main>
   );
 }
