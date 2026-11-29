@@ -9,7 +9,7 @@ export default function ReaderImmersive() {
     const onTap = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
       if (!target) return;
-      if (target.closest('button,a,input,textarea,select,label,.tlp-reader-settings,.tlp-reader-pager')) return;
+      if (target.closest('button,a,input,textarea,select,label,.tlp-reader-settings,.tlp-reader-pager,.tlp-reader-zone')) return;
       root.dataset.immersive = root.dataset.immersive === '1' ? '0' : '1';
     };
     document.addEventListener('click', onTap);
