@@ -8,6 +8,7 @@ import {
 import LibraryStatusPicker from '@/components/LibraryStatusPicker';
 import MyFiles from '@/components/MyFiles';
 import { listPurchasedWorks } from '@/lib/purchases';
+import { query } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
@@ -77,6 +78,15 @@ export default async function LibraryPage({
 
   const label = TAB_LABELS[l];
 
+  const offlineBooks = session
+    ? await query<{ id: number; title: string; format: string; file_id: number }>(
+        `SELECT b.id, b.title, b.format, f.id AS file_id
+           FROM user_books b JOIN user_book_files f ON f.user_book_id = b.id
+          WHERE b.user_id = $1 ORDER BY b.created_at DESC`,
+        [session.uid],
+      )
+    : [];
+
   return (
     <main className="tl-screen tl-screen--library mx-auto max-w-6xl px-5 py-8">
       <div className="mb-4 flex items-center gap-3">
@@ -101,6 +111,25 @@ export default async function LibraryPage({
       <div className="mb-5">
         <Link href={`/${l}/library?tab=files`} className="btn btn-primary">＋ {l === 'ru' ? 'Добавить книгу' : l === 'en' ? 'Add book' : 'Dodaj knjigu'}</Link>
       </div>
+
+      {offlineBooks.length ? (
+        <section className="mb-6">
+          <div className="mb-2 flex items-center gap-2">
+            <h2 className="text-lg font-bold">{l === 'ru' ? 'Офлайн-книги' : l === 'en' ? 'Offline books' : 'Offline knjige'}</h2>
+            <span className="text-xs muted">{offlineBooks.length}</span>
+          </div>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {offlineBooks.map((b) => (
+              <li key={b.id} className="card flex items-center gap-3 p-3">
+                <span className="rounded bg-black/5 px-2 py-1 text-xs font-bold uppercase">{b.format}</span>
+                <Link href={`/${l}/read-file/${b.file_id}`} className="min-w-0 flex-1 truncate font-semibold">{b.title}</Link>
+                <span className="tl-offline-badge">{l === 'ru' ? 'Офлайн' : l === 'en' ? 'Offline' : 'Offline'}</span>
+                <Link className="btn btn-primary" href={`/${l}/read-file/${b.file_id}`}>{l === 'ru' ? 'Читать' : l === 'en' ? 'Read' : 'Čitaj'}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       <nav className="mb-5 flex flex-wrap gap-2" aria-label="Library category">
         {(['all', 'book', 'fanfic', 'manga'] as const).map((cat) => {
           const labels: Record<Lang, Record<typeof cat, string>> = {

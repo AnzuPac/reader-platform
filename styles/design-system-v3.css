@@ -965,3 +965,12 @@ html[data-immersive="1"] .tlp-site-footer,
 html[data-immersive="1"] .readerbar { display: none !important; }
 html[data-immersive="1"] .tl-screen--reader,
 html[data-immersive="1"] .shell { padding-top: 10px !important; }
+
+/* 2.3.2: бейдж офлайн-книг в библиотеке */
+.tl-offline-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px; border-radius: 99px;
+  background: color-mix(in srgb, var(--tlp-a) 14%, transparent);
+  color: var(--tlp-a-strong); font-size: 10px; font-weight: 800; letter-spacing: .02em;
+  white-space: nowrap;
+}
