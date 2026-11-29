@@ -94,6 +94,12 @@ export default function AdminPage() {
     await loadAll();
   }
 
+  async function logout() {
+    await fetch('/api/admin/session', { method: 'DELETE' }).catch(() => {});
+    setWorks([]); setReview([]); setPayments([]); setPurchases([]); setComments([]); setDonations([]); setEdits([]); setTrs([]);
+    setMsg('Сессия админки закрыта');
+  }
+
   async function saveToken() {
     const r = await fetch('/api/admin/session', {
       method: 'POST',
@@ -187,6 +193,7 @@ export default function AdminPage() {
       <div className="card mb-5 flex flex-wrap items-center gap-2 p-4">
         <input className="input max-w-xs" type="password" value={token} onChange={(e) => setToken(e.target.value)} placeholder="Токен доступа" autoComplete="off" />
         <button className="btn btn-ghost" onClick={saveToken}>Otvori sesiju</button>
+        <button className="btn btn-ghost" onClick={logout}>Izlaz</button>
         {msg ? <span className="text-sm text-hot">{msg}</span> : null}
       </div>
 

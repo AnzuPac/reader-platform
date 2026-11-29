@@ -43,7 +43,8 @@ export default function ExportPdfButton({ slug, lang }: { slug: string; lang: La
   return (
     <span className="inline-flex items-center gap-2">
       <button type="button" className="btn btn-ghost text-sm" onClick={download} disabled={busy}>
-        ⤓ {busy ? t.busy : t.label}
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="m7 10 5 5 5-5" /><path d="M5 21h14" /></svg>
+        {busy ? t.busy : t.label}
       </button>
       {msg ? <span className="text-xs muted">{msg}</span> : null}
     </span>
