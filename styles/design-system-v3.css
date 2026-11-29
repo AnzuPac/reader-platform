@@ -992,3 +992,23 @@ html[data-immersive="1"] .shell { padding-top: 10px !important; }
   --tlp-text: #3a3226 !important; --tlp-muted: #7a6b55 !important;
   --tlp-line: #d8c9a8 !important; --tlp-soft: #eadfc6 !important;
 }
+
+/* 2.3.5: карточки — без подписи под обложкой, без обрезки, слои */
+.tlp .tlp-book-cover-card .book-details { display: none !important; }
+.tlp .tlp-book-cover-frame {
+  aspect-ratio: 2 / 3;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: hidden;
+}
+.tlp .book-cover-image {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain;
+  object-position: center;
+  background: var(--tlp-soft);
+  display: block;
+}
+.tlp .tlp-book-cover-overlay { z-index: 2; }
+.tlp .ai-badge, .tlp .book-cover-category { z-index: 4; }
+.tlp .tlp-book-info-toggle { z-index: 5; }
