@@ -1017,3 +1017,10 @@ html[data-immersive="1"] .shell { padding-top: 10px !important; }
 .tlp-reader-zone { position: fixed; top: 0; bottom: 0; width: 18%; z-index: 90; touch-action: manipulation; }
 .tlp-reader-zone--left { left: 0; }
 .tlp-reader-zone--right { right: 0; }
+
+/* 2.3.7: белый низ, дёрганье иконок, читалка */
+html, body { background: var(--tlp-bg, #f5f7fb); min-height: 100%; }
+body { overscroll-behavior-y: none; }
+.tlp-site-header { background: var(--tlp-panel) !important; backdrop-filter: none !important; }
+.tlp .tlp-bottom-nav { backdrop-filter: none !important; background: color-mix(in srgb, var(--tlp-panel) 98%, transparent) !important; }
+.tlp .prose-reader, .tlp .reader { hyphens: auto; -webkit-hyphens: auto; text-align: justify; }

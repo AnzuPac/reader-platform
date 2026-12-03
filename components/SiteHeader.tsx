@@ -41,13 +41,13 @@ export default function SiteHeader({ lang, session, walletLabel, notificationCou
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="9" y="4" width="4" height="16" rx="1"/><path d="m15.5 5.5 3.8 1v13.5l-3.8-1z"/></svg>
             <span className="tlp-library-tool-label">{c.myLibrary}</span>
           </Link>
-          <Suspense fallback={null}><MobileHeaderMenu lang={lang} /></Suspense>
-          <Suspense fallback={<span className="tlp-header-language-placeholder" />}><LanguageSwitcher lang={lang} className="tlp-header-language" /></Suspense>
-          <AppearanceSwitcher lang={lang} />
           <Link href={`/${lang}/notifications`} className="tlp-tool-button tlp-notification-link" aria-label={notificationCount ? `${c.notifications}: ${notificationCount}` : c.notifications} title={c.notifications}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>
             {notificationCount > 0 ? <span className="tlp-notification-count">{notificationCount > 99 ? '99+' : notificationCount}</span> : null}
           </Link>
+          <Suspense fallback={<span className="tlp-header-language-placeholder" />}><LanguageSwitcher lang={lang} className="tlp-header-language" /></Suspense>
+          <AppearanceSwitcher lang={lang} />
+          <Suspense fallback={null}><MobileHeaderMenu lang={lang} /></Suspense>
           {session ? (
             <>
               <Link href={`/${lang}/account`} className="tlp-wallet-link" title={c.wallet}>

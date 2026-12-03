@@ -7,11 +7,15 @@ export default function ReaderPager() {
   const [total, setTotal] = useState(1);
 
   const container = () => document.querySelector<HTMLElement>('.tl-screen--reader .prose-reader, .reader');
+  const totalFor = (el: HTMLElement) => {
+    const w = el.clientWidth || 1;
+    return Math.max(1, Math.ceil((el.scrollWidth - el.clientWidth) / w) + 1);
+  };
   const measure = () => {
     const el = container();
     if (!el) return;
     const w = el.clientWidth || 1;
-    const t = Math.max(1, Math.ceil((el.scrollWidth - 2) / w));
+    const t = totalFor(el);
     setTotal(t);
     setPage(Math.min(t, Math.max(1, Math.round(el.scrollLeft / w) + 1)));
   };
@@ -36,13 +40,28 @@ export default function ReaderPager() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!paged) return;
+    const key = 'reader_page:' + location.pathname;
+    const saved = Number(localStorage.getItem(key) || 0);
+    if (saved > 0) {
+      const timer = setTimeout(() => go(saved), 150);
+      return () => clearTimeout(timer);
+    }
+  }, [paged]);
+
+  useEffect(() => {
+    if (!paged) return;
+    try { localStorage.setItem('reader_page:' + location.pathname, String(page)); } catch {}
+  }, [paged, page]);
+
   if (!paged) return null;
 
   function go(n: number) {
     const el = container();
     if (!el) return;
     const w = el.clientWidth || 1;
-    const t = Math.max(1, Math.ceil((el.scrollWidth - 2) / w));
+    const t = totalFor(el);
     const target = Math.min(t, Math.max(1, n));
     const left = Math.min((target - 1) * w, Math.max(0, el.scrollWidth - el.clientWidth));
     el.scrollTo({ left, behavior: 'smooth' });
